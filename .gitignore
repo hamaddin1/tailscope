@@ -1,0 +1,9 @@
+# Secrets — never commit a real API key
+.env
+
+# Dependencies (none today, but keep the rule in place)
+node_modules/
+
+# OS / editor noise
+.DS_Store
+*.tmp

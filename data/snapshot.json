@@ -1,0 +1,301 @@
+{
+  "project": "TailScope",
+  "generated_at": "2026-12-07T12:21:37.243Z",
+  "source": "CoinGecko API (https://pro-api.coingecko.com/api/v3)",
+  "attribution": "Data by CoinGecko API",
+  "sections": {
+    "global": {
+      "fetched_at": "2026-12-07T12:21:25.990Z",
+      "status": "ok",
+      "endpoint": "/global",
+      "total_market_cap_usd": 1738313612612.5586,
+      "total_volume_24h_usd": 102268046012.19029,
+      "market_cap_change_24h_pct": 1.0323262842028778,
+      "btc_dominance_pct": 54.99544760540472,
+      "eth_dominance_pct": 10.38753126044291,
+      "sol_dominance_pct": 2.116141435991194,
+      "active_cryptocurrencies": 20972,
+      "markets": 1526
+    },
+    "solana_movers": {
+      "fetched_at": "2026-12-07T12:21:26.949Z",
+      "status": "ok",
+      "endpoint": "/coins/markets?category=solana-ecosystem",
+      "universe_note": "Top 100 Solana-ecosystem coins by market cap (CoinGecko category), excluding stablecoins/wrapped assets and coins under $1M market cap; 87 coins ranked.",
+      "universe_size": 87,
+      "gainers": [
+        {
+          "id": "spx6900",
+          "symbol": "SPX",
+          "name": "SPX6900",
+          "price_usd": 0.263361,
+          "market_cap_usd": 245212413,
+          "change_24h_pct": 10.76692,
+          "change_7d_pct": -2.0746
+        },
+        {
+          "id": "microstrategy-xstock",
+          "symbol": "MSTRX",
+          "name": "MicroStrategy xStock",
+          "price_usd": 65.43,
+          "market_cap_usd": 80616890,
+          "change_24h_pct": 7.51735,
+          "change_7d_pct": -18.3171
+        },
+        {
+          "id": "grass",
+          "symbol": "GRASS",
+          "name": "Grass",
+          "price_usd": 0.268234,
+          "market_cap_usd": 196769886,
+          "change_24h_pct": 7.10492,
+          "change_7d_pct": -23.9907
+        },
+        {
+          "id": "bonk",
+          "symbol": "BONK",
+          "name": "Bonk",
+          "price_usd": 0.00000195,
+          "market_cap_usd": 171347793,
+          "change_24h_pct": 6.8287,
+          "change_7d_pct": -6.5915
+        },
+        {
+          "id": "instadapp",
+          "symbol": "FLUID",
+          "name": "Fluid",
+          "price_usd": 1.064,
+          "market_cap_usd": 89090624,
+          "change_24h_pct": 6.18928,
+          "change_7d_pct": -31.8068
+        },
+        {
+          "id": "apyusd",
+          "symbol": "APYUSD",
+          "name": "apyUSD",
+          "price_usd": 1.29,
+          "market_cap_usd": 117895533,
+          "change_24h_pct": 5.01046,
+          "change_7d_pct": -8.9125
+        },
+        {
+          "id": "tbtc",
+          "symbol": "TBTC",
+          "name": "tBTC",
+          "price_usd": 47431,
+          "market_cap_usd": 138654394,
+          "change_24h_pct": 4.92108,
+          "change_7d_pct": -20.0244
+        },
+        {
+          "id": "lombard-staked-btc",
+          "symbol": "LBTC",
+          "name": "Lombard BTC",
+          "price_usd": 47553,
+          "market_cap_usd": 216631119,
+          "change_24h_pct": 4.85533,
+          "change_7d_pct": -20.2461
+        }
+      ],
+      "losers": [
+        {
+          "id": "starknet",
+          "symbol": "STRK",
+          "name": "Starknet",
+          "price_usd": 0.054063,
+          "market_cap_usd": 427463394,
+          "change_24h_pct": -22.08625,
+          "change_7d_pct": 86.0067
+        },
+        {
+          "id": "raydium",
+          "symbol": "RAY",
+          "name": "Raydium",
+          "price_usd": 1.2,
+          "market_cap_usd": 325268820,
+          "change_24h_pct": -4.75272,
+          "change_7d_pct": -7.8832
+        },
+        {
+          "id": "zama",
+          "symbol": "ZAMA",
+          "name": "Zama",
+          "price_usd": 0.04590477,
+          "market_cap_usd": 112409681,
+          "change_24h_pct": -3.85673,
+          "change_7d_pct": -11.9764
+        },
+        {
+          "id": "pyth-network",
+          "symbol": "PYTH",
+          "name": "Pyth Network",
+          "price_usd": 0.04149328,
+          "market_cap_usd": 326755873,
+          "change_24h_pct": -2.69603,
+          "change_7d_pct": -7.162
+        },
+        {
+          "id": "yzy",
+          "symbol": "YZY",
+          "name": "YZY",
+          "price_usd": 0.288161,
+          "market_cap_usd": 86149548,
+          "change_24h_pct": -1.97126,
+          "change_7d_pct": 2.0781
+        },
+        {
+          "id": "nvidia-xstock",
+          "symbol": "NVDAX",
+          "name": "NVIDIA xStock",
+          "price_usd": 132.66,
+          "market_cap_usd": 119682143,
+          "change_24h_pct": -1.83915,
+          "change_7d_pct": -10.2225
+        },
+        {
+          "id": "world-liberty-financial",
+          "symbol": "WLFI",
+          "name": "World Liberty Financial",
+          "price_usd": 0.00730453,
+          "market_cap_usd": 194944966,
+          "change_24h_pct": -1.80097,
+          "change_7d_pct": -45.4806
+        },
+        {
+          "id": "jito-governance-token",
+          "symbol": "JTO",
+          "name": "Jito",
+          "price_usd": 0.157923,
+          "market_cap_usd": 87219268,
+          "change_24h_pct": -1.68584,
+          "change_7d_pct": -30.3814
+        }
+      ]
+    },
+    "narratives": {
+      "fetched_at": "2026-12-07T12:21:37.243Z",
+      "status": "ok",
+      "endpoint": "/coins/categories + /coins/markets (top-10 per category)",
+      "method_note": "CoinGecko does not publish a native 7d category change. market_cap_change_7d_est_pct is the market-cap-weighted average 7d price change of each category's top-10 coins by market cap — an estimate, labelled as such. market_cap_usd and market_cap_change_24h_pct are native /coins/categories values except where flagged derived (solana-ecosystem, whose aggregates CoinGecko returns as null).",
+      "notes": [],
+      "items": [
+        {
+          "id": "solana-ecosystem",
+          "name": "Solana Ecosystem",
+          "market_cap_usd": 347804477599,
+          "market_cap_derived_from_top100": true,
+          "market_cap_change_24h_pct": 0.487813606038603,
+          "market_cap_change_24h_derived": true,
+          "market_cap_change_7d_est_pct": -2.5275900914022307,
+          "market_cap_change_7d_est_constituents": 10,
+          "volume_24h_usd": null,
+          "top_3_coins_id": [],
+          "source_updated_at": null
+        },
+        {
+          "id": "real-world-assets-rwa",
+          "name": "Real World Assets (RWA)",
+          "market_cap_usd": 67947622988.74411,
+          "market_cap_derived_from_top100": false,
+          "market_cap_change_24h_pct": 74.4252208638602,
+          "market_cap_change_24h_derived": false,
+          "market_cap_change_7d_est_pct": -3.9842521136293394,
+          "market_cap_change_7d_est_constituents": 10,
+          "volume_24h_usd": 2250866686.2631783,
+          "top_3_coins_id": [
+            "figure-heloc",
+            "chainlink",
+            "stellar"
+          ],
+          "source_updated_at": "2026-12-07T12:17:40.000Z"
+        },
+        {
+          "id": "artificial-intelligence",
+          "name": "Artificial Intelligence (AI)",
+          "market_cap_usd": 15424194998.589397,
+          "market_cap_derived_from_top100": false,
+          "market_cap_change_24h_pct": 3.9363950412467528,
+          "market_cap_change_24h_derived": false,
+          "market_cap_change_7d_est_pct": -7.898508873960276,
+          "market_cap_change_7d_est_constituents": 10,
+          "volume_24h_usd": 1389212054.5199208,
+          "top_3_coins_id": [
+            "near",
+            "bittensor",
+            "pieverse"
+          ],
+          "source_updated_at": "2026-12-07T12:17:40.000Z"
+        },
+        {
+          "id": "gaming",
+          "name": "Gaming (GameFi)",
+          "market_cap_usd": 2453316129.860882,
+          "market_cap_derived_from_top100": false,
+          "market_cap_change_24h_pct": 3.0718632751153327,
+          "market_cap_change_24h_derived": false,
+          "market_cap_change_7d_est_pct": -7.972933037248153,
+          "market_cap_change_7d_est_constituents": 10,
+          "volume_24h_usd": 405692134.0168332,
+          "top_3_coins_id": [
+            "beam-2",
+            "floki",
+            "geodnet"
+          ],
+          "source_updated_at": "2026-12-07T12:17:40.000Z"
+        },
+        {
+          "id": "solana-meme-coins",
+          "name": "Solana Meme",
+          "market_cap_usd": 1677914281.90596,
+          "market_cap_derived_from_top100": false,
+          "market_cap_change_24h_pct": 3.719049092835828,
+          "market_cap_change_24h_derived": false,
+          "market_cap_change_7d_est_pct": -8.904533919336442,
+          "market_cap_change_7d_est_constituents": 10,
+          "volume_24h_usd": 309356029.60711366,
+          "top_3_coins_id": [
+            "official-trump",
+            "pudgy-penguins",
+            "bonk"
+          ],
+          "source_updated_at": "2026-12-07T12:17:40.000Z"
+        },
+        {
+          "id": "meme-token",
+          "name": "Meme",
+          "market_cap_usd": 17809009730.62027,
+          "market_cap_derived_from_top100": false,
+          "market_cap_change_24h_pct": 6.037617654926872,
+          "market_cap_change_24h_derived": false,
+          "market_cap_change_7d_est_pct": -11.565922178021983,
+          "market_cap_change_7d_est_constituents": 10,
+          "volume_24h_usd": 2143230802.0174048,
+          "top_3_coins_id": [
+            "dogecoin",
+            "shiba-inu",
+            "pepe"
+          ],
+          "source_updated_at": "2026-12-07T12:17:40.000Z"
+        },
+        {
+          "id": "depin",
+          "name": "DePIN",
+          "market_cap_usd": 6403312533.013909,
+          "market_cap_derived_from_top100": false,
+          "market_cap_change_24h_pct": 2.560863950510425,
+          "market_cap_change_24h_derived": false,
+          "market_cap_change_7d_est_pct": -12.182874134653877,
+          "market_cap_change_7d_est_constituents": 10,
+          "volume_24h_usd": 408854457.8240111,
+          "top_3_coins_id": [
+            "bittensor",
+            "render-token",
+            "beldex"
+          ],
+          "source_updated_at": "2026-12-07T12:17:40.000Z"
+        }
+      ]
+    }
+  },
+  "errors": []
+}

@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TailScope — Solana Narrative Rotation Tracker</title>
+<meta name="description" content="TailScope tracks which crypto narratives are gaining momentum on Solana, the top long-tail Solana token movers, and generates a shareable daily market recap. Data by CoinGecko API.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <h1>TailScope</h1>
+    <p class="tagline">Solana narrative-rotation tracker &amp; daily recap generator.<br>
+    Which stories is capital rotating into — and out of — this week?</p>
+    <div id="global-strip" class="global-strip" aria-live="polite">
+      <p class="loading">Loading market snapshot…</p>
+    </div>
+    <p class="updated-line" id="generated-line"></p>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="card" id="narratives-section">
+    <div class="section-head">
+      <h2>Narrative Momentum Board</h2>
+      <span class="updated" id="narratives-updated"></span>
+    </div>
+    <p class="section-sub">Narratives ranked by 7-day momentum. 24h change shown alongside, so you can see whether this week's rotation is still running today.</p>
+    <div id="narratives-body"></div>
+    <p class="footnote" id="narratives-method"></p>
+  </section>
+
+  <section class="card" id="movers-section">
+    <div class="section-head">
+      <h2>Top Solana Movers (24h)</h2>
+      <span class="updated" id="movers-updated"></span>
+    </div>
+    <p class="section-sub" id="movers-note"></p>
+    <div class="movers-grid">
+      <div>
+        <h3 class="gainers-title">▲ Top gainers</h3>
+        <div id="gainers-body"></div>
+      </div>
+      <div>
+        <h3 class="losers-title">▼ Top losers</h3>
+        <div id="losers-body"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="card recap-card" id="recap-section">
+    <div class="section-head">
+      <h2>Daily Recap</h2>
+      <span class="updated" id="recap-updated"></span>
+    </div>
+    <div id="recap-body">
+      <p class="loading">Generating recap from the latest snapshot…</p>
+    </div>
+    <div class="recap-actions">
+      <button id="copy-recap" type="button">Copy recap text</button>
+      <span id="copy-status" role="status"></span>
+    </div>
+    <p class="attribution">Data by CoinGecko API</p>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p><strong>Data by CoinGecko API.</strong> All figures come from a server-side snapshot of the CoinGecko API (see <code>data/snapshot.json</code>); this page makes no API calls itself. Figures marked “est.” are estimates — the method is documented in the project README.</p>
+    <p>TailScope is an analytics tool, not financial advice. Built for the Long Tail hackathon (CoinGecko API × Superteam) on Solana.</p>
+    <p id="footer-status"></p>
+  </div>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
