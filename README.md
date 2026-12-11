@@ -93,7 +93,10 @@ CoinGecko's categories endpoint does **not** publish a native 7-day
 category change, so TailScope computes a transparent estimate: the
 **market-cap-weighted average 7-day price change of each category's top-10
 coins by market cap**. It is labelled "est." everywhere it appears, and the
-snapshot records how many constituents were used. Two related exceptions,
+snapshot records how many constituents were used. One guard: a constituent
+with a |7-day change| over 1000% is excluded as a CoinGecko feed artefact
+(e.g. super-cat at +6,176,125% on 11 Dec 2026) and the exclusion is recorded
+in the snapshot notes. Two related exceptions,
 also flagged in the snapshot: CoinGecko returns `null` aggregates for the
 Solana Ecosystem category, so its market cap is the summed market cap of
 the top-100 coins fetched for the movers section, and its 24h change uses

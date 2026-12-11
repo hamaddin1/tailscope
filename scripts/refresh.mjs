@@ -113,18 +113,34 @@ const STABLE_OR_WRAPPED = new Set([
   'lido-staked-sol', 'jupiter-staked-sol', 'sanctum-infinity',
 ]);
 
+// Outlier guard (added 11 Dec 2026): CoinGecko occasionally returns a
+// feed artefact for one constituent — e.g. super-cat at +6,176,125% in 7d
+// on 11 Dec 2026, which alone dragged the Meme weighted average to
+// +142,901%. A weekly move beyond ±1000% for a top-10 coin by market cap
+// is not a real market move, it is a bad feed. Such constituents are
+// excluded from the weighted average and the exclusion is recorded in
+// the snapshot notes, so the estimate stays honest and auditable.
+const OUTLIER_LIMIT_PCT = 1000;
+
 function weightedChange(coins, field) {
-  let num = 0, den = 0, used = 0;
+  let num = 0, den = 0, used = 0, excluded = 0, excludedIds = [];
   for (const c of coins) {
     const chg = c[field];
     const cap = c.market_cap;
     if (typeof chg === 'number' && typeof cap === 'number' && cap > 0) {
+      if (Math.abs(chg) > OUTLIER_LIMIT_PCT) {
+        excluded++;
+        excludedIds.push(`${c.id} (${chg.toFixed(1)}%)`);
+        continue;
+      }
       num += chg * cap;
       den += cap;
       used++;
     }
   }
-  return used > 0 ? { value: num / den, constituents_used: used } : { value: null, constituents_used: 0 };
+  return used > 0
+    ? { value: num / den, constituents_used: used, outliers_excluded: excluded, outliers_excluded_ids: excludedIds }
+    : { value: null, constituents_used: 0, outliers_excluded: excluded, outliers_excluded_ids: excludedIds };
 }
 
 function slimCoin(c) {
@@ -244,7 +260,10 @@ async function main() {
         }
       }
 
-      const est7 = top10 ? weightedChange(top10, 'price_change_percentage_7d_in_currency') : { value: null, constituents_used: 0 };
+      const est7 = top10 ? weightedChange(top10, 'price_change_percentage_7d_in_currency') : { value: null, constituents_used: 0, outliers_excluded: 0, outliers_excluded_ids: [] };
+      if (est7.outliers_excluded > 0) {
+        notes.push(`Category "${want.id}": excluded ${est7.outliers_excluded} outlier constituent(s) from the 7d estimate (|7d change| > ${OUTLIER_LIMIT_PCT}%): ${est7.outliers_excluded_ids.join(', ')}.`);
+      }
       let change24 = typeof cat.market_cap_change_24h === 'number' ? cat.market_cap_change_24h : null;
       let change24Derived = false;
       if (change24 === null && top10) {
@@ -268,6 +287,7 @@ async function main() {
         market_cap_change_24h_derived: change24Derived,
         market_cap_change_7d_est_pct: est7.value,
         market_cap_change_7d_est_constituents: est7.constituents_used,
+        market_cap_change_7d_est_outliers_excluded: est7.outliers_excluded || 0,
         volume_24h_usd: typeof cat.volume_24h === 'number' ? cat.volume_24h : null,
         top_3_coins_id: Array.isArray(cat.top_3_coins_id) ? cat.top_3_coins_id : [],
         source_updated_at: cat.updated_at || null,
@@ -281,7 +301,7 @@ async function main() {
       status: items.length ? 'ok' : 'error',
       endpoint: '/coins/categories + /coins/markets (top-10 per category)',
       method_note:
-        'CoinGecko does not publish a native 7d category change. market_cap_change_7d_est_pct is the market-cap-weighted average 7d price change of each category\'s top-10 coins by market cap — an estimate, labelled as such. market_cap_usd and market_cap_change_24h_pct are native /coins/categories values except where flagged derived (solana-ecosystem, whose aggregates CoinGecko returns as null).',
+        'CoinGecko does not publish a native 7d category change. market_cap_change_7d_est_pct is the market-cap-weighted average 7d price change of each category\'s top-10 coins by market cap — an estimate, labelled as such. Constituents with a |7d change| over 1000% are excluded as feed artefacts and the exclusion is recorded in notes. market_cap_usd and market_cap_change_24h_pct are native /coins/categories values except where flagged derived (solana-ecosystem, whose aggregates CoinGecko returns as null).',
       notes,
       items,
     };
